@@ -16,6 +16,8 @@ Necesita Python con Pillow y PyMuPDF.
     python herramientas/documentos.py CARPETA_DE_ENTREGABLES
     python herramientas/comprobar.py
 
+Al cambiar `estilo.css` o `web.js`, sube el número de `?v=` en los HTML para que nadie vea la versión antigua guardada.
+
 ## Licencias
 
 Créditos en `creditos.html`. Fira Sans: SIL Open Font License 1.1, en `fuentes/LICENCIA-OFL.txt`.

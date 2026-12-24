@@ -43,3 +43,46 @@ if (compartir && (navigator.share || navigator.clipboard)) {
     }
   });
 }
+
+// Animaciones: se cargan al acercarse, se paran al alejarse y siempre se pueden pausar.
+// Si el dispositivo pide menos movimiento, se queda la imagen fija y solo se mueven si se pulsa el botón.
+{
+  const calma = matchMedia('(prefers-reduced-motion: reduce)');
+  const ICONOS = { pausar: 'M5 3h5v18H5zM14 3h5v18h-5z', reproducir: 'M6 3l15 9-15 9z' };
+  const vigia = new IntersectionObserver(vistas => {
+    for (const { target, isIntersecting } of vistas) target.cerca(isIntersecting);
+  }, { rootMargin: '150px 0px', threshold: .01 });
+  for (const caja of document.querySelectorAll('.anima')) {
+    const { video, vertical } = caja.dataset, v = document.createElement('video'), b = document.createElement('button');
+    let quiere = !calma.matches;
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none', tabIndex: -1 });
+    v.setAttribute('aria-hidden', 'true');
+    v.hidden = true;
+    b.type = 'button';
+    const pintar = () => {
+      const accion = v.paused ? 'reproducir' : 'pausar';
+      b.setAttribute('aria-label', v.paused ? 'Reproducir la animación' : 'Pausar la animación');
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[accion]}"/></svg>`;
+    };
+    const mover = () => {
+      if (!v.src) v.src = (vertical && matchMedia('(max-width: 700px)').matches ? vertical : video) + '.mp4';
+      v.play().catch(() => {});
+    };
+    v.addEventListener('playing', () => { v.hidden = false; });
+    for (const e of ['play', 'pause']) v.addEventListener(e, pintar);
+    b.addEventListener('click', () => {
+      quiere = v.paused;
+      if (quiere) mover(); else v.pause();
+    });
+    calma.addEventListener('change', () => {
+      quiere = !calma.matches;
+      if (!quiere) v.pause();
+    });
+    caja.cerca = si => {
+      if (si && quiere) mover(); else v.pause();
+    };
+    pintar();
+    caja.append(v, b);
+    vigia.observe(caja);
+  }
+}

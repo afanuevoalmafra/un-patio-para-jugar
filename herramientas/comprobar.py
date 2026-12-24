@@ -22,6 +22,7 @@ class Pagina(HTMLParser):
         if etiqueta == "img" and "alt" not in a:
             fallos.append(f"{self.nombre}: imagen sin alt, {a.get('src')}")
         rutas = [a.get(k) for k in ("src", "href", "poster")] + [p.split()[0] for p in (a.get("srcset") or "").split(", ") if p]
+        rutas += [a[k] + ".mp4" for k in ("data-video", "data-vertical") if k in a]
         if (a.get("property") or "") == "og:image":
             rutas.append(a["content"])
         for r in filter(None, rutas):
@@ -30,6 +31,7 @@ class Pagina(HTMLParser):
             elif r.startswith("/"):
                 fallos.append(f"{self.nombre}: ruta absoluta, {r}")
             elif not re.match(r"https?:|mailto:", r):
+                r = r.split("?")[0]
                 usados.add(r)
                 if not (WEB / r).exists():
                     fallos.append(f"{self.nombre}: no existe {r}")
