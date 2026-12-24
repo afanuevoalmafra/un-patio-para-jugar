@@ -2,6 +2,8 @@
 
 Web de la propuesta de la asociación de familias del alumnado de la EEI Nuevo Almafrá (Elda). HTML, CSS y JavaScript sin dependencias, cookies ni recursos de terceros.
 
+Publicada en https://afanuevoalmafra.github.io/un-patio-para-jugar/
+
 ## Ver en local
 
 Abre `index.html`, o sirve la carpeta con `python -m http.server 8765 --bind 127.0.0.1`.
@@ -13,12 +15,6 @@ Necesita Python con Pillow y PyMuPDF.
     python herramientas/imagenes.py CARPETA_DE_RENDERS
     python herramientas/documentos.py CARPETA_DE_ENTREGABLES
     python herramientas/comprobar.py
-
-## Pendiente antes de publicar
-
-- [ ] Animaciones, si se añaden.
-- [ ] Poner la dirección completa en `og:image` y añadir `og:url`, para que se vea la imagen al compartir.
-- [ ] Repasar en un teléfono real.
 
 ## Licencias
 
