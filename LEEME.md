@@ -16,7 +16,6 @@ Necesita Python con Pillow y PyMuPDF.
 
 ## Pendiente antes de publicar
 
-- [ ] Vídeo: crear `video/recorrido.mp4` con `documentos.py`, hacer `video/portada.webp` y quitar las marcas «VÍDEO» de `index.html`.
 - [ ] Animaciones, si se añaden.
 - [ ] Poner la dirección completa en `og:image` y añadir `og:url`, para que se vea la imagen al compartir.
 - [ ] Repasar en un teléfono real.
