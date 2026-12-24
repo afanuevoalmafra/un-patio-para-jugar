@@ -19,6 +19,8 @@ class Pagina(HTMLParser):
         a = dict(atributos)
         if "id" in a:
             self.ids.append(a["id"])
+        if a.get("data-alt") == "":
+            fallos.append(f"{self.nombre}: punto del plano sin descripción, {a.get('href')}")
         if etiqueta == "img" and "alt" not in a:
             fallos.append(f"{self.nombre}: imagen sin alt, {a.get('src')}")
         rutas = [a.get(k) for k in ("src", "href", "poster")] + [p.split()[0] for p in (a.get("srcset") or "").split(", ") if p]

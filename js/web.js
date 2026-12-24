@@ -128,7 +128,7 @@ for (const caja of document.querySelectorAll('.correo')) {
     const sube = Math.max(0, document.documentElement.clientHeight - pie.getBoundingClientRect().top);
     boton.style.transform = sube ? `translateY(${-sube}px)` : '';
     const b = boton.getBoundingClientRect(), aire = 8;
-    const tapa = [...document.querySelectorAll('.anima button, #video video, .flechas button, .boton')].some(e => {
+    const tapa = [...document.querySelectorAll('.anima button, #video video, .flechas button, .boton, .plano, .indice ol')].some(e => {
       const r = e.getBoundingClientRect();
       return r.width && r.left < b.right + aire && r.right > b.left - aire && r.top < b.bottom + aire && r.bottom > b.top - aire;
     });
@@ -147,4 +147,70 @@ for (const caja of document.querySelectorAll('.correo')) {
     scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' });
   });
   colocar();
+}
+
+// Planos para explorar: los números salen de la lista, y cada uno abre la foto de su rincón en una ventana
+if (window.HTMLDialogElement) {
+  const ficha = document.createElement('dialog');
+  ficha.className = 'ficha';
+  ficha.setAttribute('aria-labelledby', 'ficha-nombre');
+  ficha.innerHTML = `<button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div aria-live="polite"><div class="foto"></div><div class="txt"><h3 id="ficha-nombre"></h3><p></p></div></div>
+    <div class="pasos"><button type="button" data-paso="-1" aria-label="Rincón anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><span></span><button type="button" data-paso="1" aria-label="Rincón siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>`;
+  document.body.append(ficha);
+  let grupo = [], actual = 0, origen = null;
+  const mostrar = i => {
+    actual = (i + grupo.length) % grupo.length;
+    const a = grupo[actual], ruta = a.getAttribute('href'), base = ruta.replace(/-1200\.webp$/, ''), foto = new Image();
+    foto.alt = a.dataset.alt;
+    if (base !== ruta) {
+      foto.sizes = '(max-width: 1064px) 100vw, 1040px';
+      foto.srcset = [480, 800, 1200].map(n => `${base}-${n}.webp ${n}w`).join(', ');
+    }
+    foto.src = ruta;
+    ficha.querySelector('.foto').replaceChildren(foto);
+    ficha.querySelector('h3').textContent = a.textContent;
+    ficha.querySelector('p').textContent = a.dataset.frase;
+    ficha.querySelector('.pasos span').textContent = `${actual + 1} de ${grupo.length}`;
+  };
+  const abrir = (lista, i, desde) => {
+    grupo = lista;
+    origen = desde;
+    ficha.classList.toggle('verde', !!desde.closest('.verde'));
+    mostrar(i);
+    ficha.showModal();
+  };
+  ficha.addEventListener('close', () => origen.focus({ preventScroll: true }));
+  ficha.addEventListener('click', e => {
+    if (e.target === ficha || e.target.closest('.cerrar')) ficha.close();
+    const paso = e.target.closest('[data-paso]');
+    if (paso) mostrar(actual + Number(paso.dataset.paso));
+  });
+  ficha.addEventListener('keydown', e => {
+    const paso = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (paso) mostrar(actual + paso);
+  });
+  for (const mapa of document.querySelectorAll('.mapa')) {
+    const lista = [...mapa.querySelectorAll('.indice a')], plano = mapa.querySelector('.plano');
+    lista.forEach((a, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.setAttribute('aria-label', `${i + 1}. ${a.textContent}`);
+      b.innerHTML = `<span>${i + 1}</span>`;
+      b.style.cssText = a.parentElement.style.cssText;
+      b.addEventListener('click', () => abrir(lista, i, b));
+      plano.append(b);
+      // La lista repite los mismos puntos: con el teclado se llega por el plano, y con el dedo o el ratón, por los dos
+      a.tabIndex = -1;
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-haspopup', 'dialog');
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        abrir(lista, i, a);
+      });
+      a.addEventListener('pointerenter', () => b.classList.add('marcado'));
+      a.addEventListener('pointerleave', () => b.classList.remove('marcado'));
+    });
+  }
 }

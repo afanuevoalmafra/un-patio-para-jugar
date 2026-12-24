@@ -1,5 +1,5 @@
-"""Copia el folleto, con las imágenes a menor resolución, y el vídeo, con el índice al principio para que empiece antes.
-Uso: python herramientas/documentos.py CARPETA_DE_ENTREGABLES [folleto] [video]
+"""Copia el folleto, con las imágenes a menor resolución; el cartel, tal cual; y el vídeo, con el índice al principio para que empiece antes.
+Uso: python herramientas/documentos.py CARPETA_DE_ENTREGABLES [folleto] [cartel] [video]
 """
 import io
 import struct
@@ -33,6 +33,10 @@ def folleto():
     p = d[0].get_pixmap(dpi=96)
     im = Image.frombytes("RGB", (p.width, p.height), p.samples)
     im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS).save(WEB / "img/folleto.webp", quality=80)
+
+
+def cartel():
+    (WEB / "folleto/cartel-almafra-a4.pdf").write_bytes((ORIGEN / "cartel/cartel_almafra_A4.pdf").read_bytes())
 
 
 def cajas(b, i, fin):
@@ -71,9 +75,9 @@ def video():
 
 
 
-tareas = {"folleto": folleto, "video": video}
+tareas = {"folleto": folleto, "cartel": cartel, "video": video}
 for t in sys.argv[2:] or tareas:
     tareas[t]()
-for f in ("folleto/folleto-almafra.pdf", "video/recorrido.mp4"):
+for f in ("folleto/folleto-almafra.pdf", "folleto/cartel-almafra-a4.pdf", "video/recorrido.mp4"):
     if (WEB / f).exists():
         print(f, round((WEB / f).stat().st_size / 1e6, 1), "MB")

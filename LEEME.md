@@ -16,6 +16,8 @@ Necesita Python con Pillow y PyMuPDF.
     python herramientas/documentos.py CARPETA_DE_ENTREGABLES
     python herramientas/comprobar.py
 
+Los planos de «Explora la propuesta» se rehacen con `herramientas/planos.py`, que escribe las posiciones de los puntos en porcentaje: son los `--x` y `--y` de `index.html`.
+
 Al cambiar `estilo.css` o `web.js`, sube el número de `?v=` en los HTML para que nadie vea la versión antigua guardada.
 
 ## Licencias
