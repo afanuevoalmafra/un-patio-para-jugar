@@ -12,7 +12,7 @@ DESTINO = Path(__file__).resolve().parents[1] / "img"
 ANCHOS = (480, 800, 1200, 1600, 2400)
 NOMBRES = """patio_antes patio_despues patio_pie_despues escenario casetas_patio cocinitas sonidos
 rincon_madera recorrido montana patio_pequeno patio_aula patio_noche avenida_antes avenida_despues entrada_antes
-entrada_despues parque loma casita columpios juegos solar paso_peatones rotonda aparcamiento conjunto salida_parque etapa_a1 etapa_a2 etapa_a3 etapa_p1 etapa_p2 etapa_p3 etapa_p4""".split()
+entrada_despues parque loma casita columpios juegos solar paso_peatones rotonda aparcamiento conjunto salida_parque etapa_a1 etapa_a2 etapa_a3 etapa_a4 etapa_p1 etapa_p2 etapa_p3 etapa_p4""".split()
 
 
 def fuente(origen, nombre):
