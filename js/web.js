@@ -117,3 +117,34 @@ for (const caja of document.querySelectorAll('.correo')) {
     caja.append(copiar, estado);
   });
 }
+
+// Volver arriba: aparece al bajar una pantalla, se queda por encima del pie y se aparta de los controles
+{
+  const boton = document.querySelector('.arriba'), pie = document.querySelector('footer');
+  const calma = matchMedia('(prefers-reduced-motion: reduce)');
+  let pendiente = false;
+  const colocar = () => {
+    pendiente = false;
+    const sube = Math.max(0, document.documentElement.clientHeight - pie.getBoundingClientRect().top);
+    boton.style.transform = sube ? `translateY(${-sube}px)` : '';
+    const b = boton.getBoundingClientRect(), aire = 8;
+    const tapa = [...document.querySelectorAll('.anima button, #video video, .flechas button, .boton')].some(e => {
+      const r = e.getBoundingClientRect();
+      return r.width && r.left < b.right + aire && r.right > b.left - aire && r.top < b.bottom + aire && r.bottom > b.top - aire;
+    });
+    boton.classList.toggle('visible', scrollY > innerHeight * .9 && !tapa);
+  };
+  const avisar = () => {
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(colocar);
+    }
+  };
+  addEventListener('scroll', avisar, { passive: true });
+  addEventListener('resize', avisar);
+  boton.addEventListener('click', () => {
+    document.querySelector('#inicio').focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' });
+  });
+  colocar();
+}

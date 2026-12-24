@@ -119,6 +119,11 @@ summary { cursor: pointer; font-weight: 600; min-height: 48px; padding: 12px 0 }
 #preguntas summary { padding: 16px 0; font-size: 1.125rem }
 #preguntas details p { padding-bottom: 20px }
 
+.arriba { position: fixed; z-index: 3; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; padding: 12px; border: 2px solid #fff; border-radius: 50%; background: var(--noche); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s }
+.arriba.visible { opacity: 1; visibility: visible }
+.arriba svg { display: block; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+#inicio:focus { outline: 0; box-shadow: none }
+
 footer { padding: 36px var(--lado) 44px; background: var(--noche); color: #fff; font-size: .9375rem; display: grid; gap: 18px }
 footer p { margin: 0 }
 footer a { color: #fff }
@@ -184,6 +189,6 @@ footer a { color: #fff }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  .camino img { transition: none }
+  .camino img, .arriba { transition: none }
   .camino:hover img { transform: none }
 }
