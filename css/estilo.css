@@ -83,6 +83,12 @@ h1 span { display: block }
 .tira p { margin-top: 4px }
 .flechas:not([hidden]) { display: none }
 
+#fases { padding-bottom: clamp(20px, 3vw, 40px) }
+.fases { counter-reset: fase; margin-top: 18px; margin-bottom: 28px }
+.fases h4 { counter-increment: fase; display: flex; gap: 10px; align-items: center }
+.fases h4::before { content: counter(fase); flex: none; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--c); color: #fff; font-size: .9em }
+@media (min-width: 901px) { .fases { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible } }
+
 .noche { background: var(--noche); color: #fff }
 .noche img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 40% 60%; max-height: 86svh }
 .noche .intro { padding-top: 32px; padding-bottom: 44px }
