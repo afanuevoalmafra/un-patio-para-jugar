@@ -86,3 +86,34 @@ if (compartir && (navigator.share || navigator.clipboard)) {
     vigia.observe(caja);
   }
 }
+
+// Correo: va codificado para que no lo recojan los robots; el enlace se monta al pulsar el botón
+for (const caja of document.querySelectorAll('.correo')) {
+  const boton = caja.querySelector('button');
+  boton.hidden = false;
+  boton.addEventListener('click', () => {
+    const correo = [caja.dataset.u, caja.dataset.d].map(atob).join(String.fromCharCode(64));
+    const a = document.createElement('a');
+    a.href = 'mailto:' + correo;
+    a.textContent = correo;
+    boton.replaceWith(a);
+    a.focus();
+    if (!navigator.clipboard) return;
+    const copiar = document.createElement('button');
+    copiar.type = 'button';
+    copiar.className = 'boton';
+    copiar.textContent = 'Copiar';
+    copiar.setAttribute('aria-label', 'Copiar el correo');
+    const estado = document.createElement('span');
+    estado.setAttribute('role', 'status');
+    copiar.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(correo);
+        estado.textContent = 'Copiado.';
+      } catch {
+        estado.textContent = 'No se ha podido copiar.';
+      }
+    });
+    caja.append(copiar, estado);
+  });
+}
